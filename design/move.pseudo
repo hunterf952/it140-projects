@@ -1,25 +1,45 @@
 # Project One Move-Between-Rooms Pseudocode
-#
-# Graded checkpoint: Module Five Project One
-# Later use: conceptual support for M6; movement design for M7
-#
-# Review the course-provided movement flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
 
-# TODO 2: Prompt for and receive the player's movement command.
+START move
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+    # Identify the player's current room and available directions.
+    INPUT current_room
+    GET available directions from current_room
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+    # Ask the player which direction they want to move.
+    OUTPUT "Enter a command: go north, go south, go east, or go west."
+    INPUT command
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+    # Check if the movement command is valid.
+    IF command is a valid movement command
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+        SET direction to the direction entered in command
+
+        # Check if the player can move in that direction.
+        IF direction exists in current_room
+
+            # Move the player into the next room.
+            SET current_room to the room in that direction
+            OUTPUT "You have entered", current_room
+
+        ELSE
+
+            # Notify the player that they cannot move that way.
+            OUTPUT "You cannot go that way."
+            OUTPUT available directions in current_room
+
+        END IF
+
+    ELSE
+
+        OUTPUT "Invalid command. Please try again."
+
+    END IF
+
+    # Return the current room to the main game loop.
+    RETURN current_room
+
+END move
+
+# Repeat gameplay until the player wins, loses, or quits.
